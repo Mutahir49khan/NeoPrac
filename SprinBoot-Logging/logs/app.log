@@ -416,3 +416,7 @@ java.lang.RuntimeException: User is not Found with this id you have given
 	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63) ~[tomcat-embed-core-10.1.44.jar:10.1.44]
 	at java.base/java.lang.Thread.run(Thread.java:833) ~[na:na]
 
+2025-08-29T11:57:23.843+05:30  WARN 8644 --- [SprinBoot-Logging] [HikariPool-3:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Thread starvation or clock leap detected (housekeeper delta=9m25s653ms613µs100ns).
+2025-08-29T12:48:21.304+05:30  WARN 8644 --- [SprinBoot-Logging] [HikariPool-3:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Thread starvation or clock leap detected (housekeeper delta=6m26s660ms539µs300ns).
+2025-08-29T13:13:49.957+05:30  WARN 8644 --- [SprinBoot-Logging] [HikariPool-3:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Thread starvation or clock leap detected (housekeeper delta=2m4s315ms968µs).
+2025-08-29T14:20:09.158+05:30  WARN 8644 --- [SprinBoot-Logging] [HikariPool-3:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Thread starvation or clock leap detected (housekeeper delta=47m18s842ms723µs200ns).
