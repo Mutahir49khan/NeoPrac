@@ -3,25 +3,27 @@ package com.nt.entity;
 import org.antlr.v4.runtime.misc.NotNull;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.SequenceGenerator;
 
 @Entity
 public class Customer {
 	@Id
-	private long id;
-	@NotNull
-	private String name ;
-	@NotNull
-	private String email;
-	
-	private long phone;
-	private String company;
-	private String address;
-	
-	public long getId() {
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @SequenceGenerator(name = "customer_seq", sequenceName = "CUSTOMER_SEQ", allocationSize = 1)
+    private Long id;
+	private String name;
+    private String email;
+    private long favPrdctid;
+    //getter setter MEthod 
+    
+    
+	public Long getId() {
 		return id;
 	}
-	public void setId(long id) {
+	public void setId(Long id) {
 		this.id = id;
 	}
 	public String getName() {
@@ -36,28 +38,17 @@ public class Customer {
 	public void setEmail(String email) {
 		this.email = email;
 	}
-	public long getPhone() {
-		return phone;
+	public long getFavPrdctid() {
+		return favPrdctid;
 	}
-	public void setPhone(long phone) {
-		this.phone = phone;
+	public void setFavPrdctid(long favPrdctid) {
+		this.favPrdctid = favPrdctid;
 	}
-	public String getCompany() {
-		return company;
-	}
-	public void setCompany(String company) {
-		this.company = company;
-	}
-	public String getAddress() {
-		return address;
-	}
-	public void setAddress(String address) {
-		this.address = address;
-	}
-	
-	
-	 //all getter and setter method 
-	
+	  
+	  
+	 
+	  
+	  
 	
 
 }

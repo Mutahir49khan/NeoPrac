@@ -8,6 +8,7 @@ import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -18,82 +19,83 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.nt.entity.Customer;
+import com.nt.feignclient.ProductClient;
 import com.nt.repository.CustomerRepository;
 
 @RestController
-@RequestMapping("/api/customers")
+@RequestMapping("customers")
 public class CustomerController {
-    @Autowired
-    private final CustomerRepository repo;
-  //  private final ProductClient productClient;
+	
 
-   
-    @PostMapping
-    public ResponseEntity<Customer> create(@Valid @RequestBody Customer c) {
-        Customer saved = repo.save(c);
-        return ResponseEntity.created(URI.create("/api/customers/" + saved.getId())).body(saved);
-    }
+       @Autowired
+	    private  CustomerRepository repo;
+        @Autowired
+	    private  ProductClient productClient;
 
-    @GetMapping
-    public List<Customer> all() {
-        return repo.findAll();
-    }
+	  
+	    @PostMapping
+	    public ResponseEntity<Customer> create(@Validated @RequestBody Customer c) {
+	        Customer saved = repo.save(c);
+	        return ResponseEntity.created(URI.create("customers/" + saved.getId())).body(saved);
+	    }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<?> get(@PathVariable Long id) {
-        Optional<Customer> opt = repo.findById(id);
-        if (opt.isEmpty()) {
-            return ResponseEntity.notFound().build();
-        }
+	    @GetMapping
+	    public List<Customer> all() {
+	        return repo.findAll();
+	    }
 
-        Customer customer = opt.get();
+	    @GetMapping("getbyid/{id}")
+	    public ResponseEntity<?> get(@PathVariable Long id) {
+	        Optional<Customer> opt = repo.findById(id);
+	        if (opt.isEmpty()) {
+	            return ResponseEntity.notFound().build();
+	        }
 
-        // if no favourite product id, return customer directly
-        if (customer.getFavouriteProductId() == null) {
-            return ResponseEntity.ok(customer);
-        }
+	        Customer customer = opt.get();
 
-        // call product-service via Feign; body is a Map (no DTO)
-        ResponseEntity<Map<String, Object>> resp = productClient.getProduct(customer.getFavouriteProductId());
-        Map<String, Object> productMap = resp != null ? resp.getBody() : null;
+	        if (customer.getFavPrdctid()==0) {
+	            return ResponseEntity.ok(customer);
+	        }
 
-        // guard: ensure we always have a non-null product map
-        if (productMap == null) {
-            productMap = new HashMap<>();
-            productMap.put("id", -1);
-            productMap.put("name", "unknown-product");
-            productMap.put("description", "product information unavailable");
-            productMap.put("price", 0.0);
-            productMap.put("unavailable", true);
-        }
+	        ResponseEntity<Map<String, Object>> resp = productClient.getProduct(customer.getFavPrdctid());
+	        Map<String, Object> productMap = resp != null ? resp.getBody() : null;
 
-        // combine into a simple response structure
-        Map<String, Object> combined = new HashMap<>();
-        combined.put("customer", customer);
-        combined.put("favouriteProduct", productMap);
+	        if (productMap == null) {
+	            productMap = new HashMap<>();
+	            productMap.put("id", -1);
+	            productMap.put("name", "unknown-product");
+	            productMap.put("description", "product information unavailable");
+	            productMap.put("price", 0.0);
+	            productMap.put("unavailable", true);
+	        }
 
-        return ResponseEntity.ok(combined);
-    }
+	        Map<String, Object> combined = new HashMap<>();
+	        combined.put("customer", customer);
+	        combined.put("favouriteProduct", productMap);
+	        return ResponseEntity.ok(combined);
+	    }
 
-    @PutMapping("/{id}")
-    public ResponseEntity<Customer> update(@PathVariable Long id, @Valid @RequestBody Customer incoming) {
-        return repo.findById(id)
-                .map(existing -> {
-                    existing.setName(incoming.getName());
-                    existing.setEmail(incoming.getEmail());
-                    existing.setFavouriteProductId(incoming.getFavouriteProductId());
-                    Customer saved = repo.save(existing);
-                    return ResponseEntity.ok(saved);
-                }).orElseGet(() -> ResponseEntity.notFound().build());
-    }
+	    @PutMapping("replace/{id}")
+	    public ResponseEntity<Customer> update(@PathVariable Long id, @Validated @RequestBody Customer incoming) {
+	        return repo.findById(id)
+	                .map(existing -> {
+	                    existing.setName(incoming.getName());
+	                    existing.setEmail(incoming.getEmail());
+	                    existing.setFavPrdctid(incoming.getFavPrdctid());
+	                    Customer saved = repo.save(existing);
+	                    return ResponseEntity.ok(saved);
+	                }).orElseGet(() -> ResponseEntity.notFound().build());
+	    }
 
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
-        if (repo.existsById(id)) {
-            repo.deleteById(id);
-            return ResponseEntity.noContent().build();
-        } else {
-            return ResponseEntity.notFound().build();
-        }
-    }
-}
+	    @DeleteMapping("delete/{id}")
+	    public ResponseEntity<Void> delete(@PathVariable Long id) {
+	        if (repo.existsById(id)) {
+	            repo.deleteById(id);
+	            return ResponseEntity.noContent().build();
+	        } else {
+	            return ResponseEntity.notFound().build();
+	        }
+	    }
+	}
+
+
