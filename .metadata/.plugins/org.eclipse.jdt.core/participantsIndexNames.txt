@@ -1,0 +1,11 @@
+INDEX VERSION 1.131
+D:\eclipse-workspace\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\3408794205.index
+\SpringExceptionHAndling\src\main\java
+D:\eclipse-workspace\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\2489247956.index
+\SpringExceptionHAndling\src\main\java
+D:\eclipse-workspace\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\805581974.index
+\SpringExceptionHAndling\src\main\java
+D:\eclipse-workspace\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\481545964.index
+\SpringExceptionHAndling\src\main\java
+D:\eclipse-workspace\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\1362818573.index
+\SpringExceptionHAndling\src\main\java

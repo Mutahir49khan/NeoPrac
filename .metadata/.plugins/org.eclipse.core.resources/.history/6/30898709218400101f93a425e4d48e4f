@@ -1,0 +1,50 @@
+package com.neosoft.Service;
+
+import java.util.List;
+
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.neosoft.model.User;
+import com.neosoft.repository.UserRepoInterface;
+
+import ch.qos.logback.classic.Logger;
+
+@Service
+public class UserServiceClass {
+	
+	@Autowired
+	private UserRepoInterface repo;
+	 private static final Logger logger = LoggerFactory.getLogger(UserServiceClass.class);
+	//Create-User
+	public User createUser(User user) {
+		
+	   return 	repo.save(user);
+	}
+	
+	//getAllUser
+	public List<User> getAllUser(){
+		
+		return repo.findAll();
+	}
+	
+	
+	//getTheUSerById
+	
+	public User userById(Long id ) {
+		
+		return repo.findById( id).
+				orElseThrow(()->new RuntimeException("User is not Found with this id you have given"));
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+}

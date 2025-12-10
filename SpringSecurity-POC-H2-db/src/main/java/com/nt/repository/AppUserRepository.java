@@ -1,0 +1,12 @@
+package com.nt.repository;
+
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.nt.entity.AppUser;
+
+import java.util.Optional;
+
+public interface AppUserRepository extends JpaRepository<AppUser, Long> {
+    Optional<AppUser> findByUsername1(String username);
+}

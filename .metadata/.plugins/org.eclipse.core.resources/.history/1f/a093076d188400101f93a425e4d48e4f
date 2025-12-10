@@ -1,0 +1,22 @@
+package com.neosoft.Service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.neosoft.repository.UserRepoInterface;
+
+@Service
+public class UserServiceClass {
+	
+	@Autowired
+	private UserRepoInterface repo;
+	
+	
+	
+	
+	
+	
+	
+	
+
+}

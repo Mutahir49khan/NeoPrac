@@ -1,0 +1,15 @@
+package com.neosoft.ExceptionController;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.GetMapping;
+@Controller
+public class Handler {
+	
+	@ExceptionHandler(exception = NullPointerException.class)
+	@GetMapping
+	public String handlingException() {
+		return "error";
+	}
+
+}

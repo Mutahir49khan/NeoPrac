@@ -1,0 +1,29 @@
+package com.neosoft.ExceptionController;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.GetMapping;
+
+
+@Controller
+public class Handler {
+	
+	@GetMapping("/welcome")
+	public int  welcome() {
+		int x=10;
+		int result =x/10;
+		return result;
+				
+	}
+	
+	
+	
+	@ExceptionHandler( value = ArithmeticException.class)
+	public String handlingException(Model model) {
+		
+	String msg="You Should Check whether You have put 0;"
+			model.addAttribute("errMsg",msg);
+		return "error";
+	}
+}

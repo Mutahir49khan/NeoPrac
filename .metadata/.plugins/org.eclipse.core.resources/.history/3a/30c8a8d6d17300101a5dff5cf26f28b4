@@ -1,0 +1,3 @@
+spring.application.name=RestApiDemoAllMethod
+
+server.port=6767
