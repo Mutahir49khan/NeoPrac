@@ -2,6 +2,8 @@
 <aop-reference-model>
 <aop-project name="SpringSecurity-POC-InMemoryDBAuthProvider"/>
 <aop-project name="RestApiDemoAllMethod-2"/>
+<aop-project name="SpringExceptionHAndling"/>
+<aop-project name="SprinBoot-Logging"/>
 <aop-project name="SpringSecurity-POC-H2-db"/>
 <aop-project name="rest-api-monolithic"/>
 </aop-reference-model>

@@ -1,5 +1,0 @@
-spring.application.name=SpringExceptionHAndling
-
-
-spring.mvc.view.prefix=/views/
-spring.mvc.view.suffix=.jsp
